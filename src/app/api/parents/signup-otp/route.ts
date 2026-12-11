@@ -6,7 +6,6 @@ import { consumePublicRateLimit, isPublicRateLimitUnavailableError } from "@/lib
 import { issueParentOtp } from "@/lib/parentVerificationOtp";
 import { sendSms } from "@/lib/smsProvider";
 
-const SECRET = getJwtSecret();
 
 type PendingSignupOtp = {
   challengeId: string;
@@ -23,7 +22,7 @@ async function pendingSignupOtp() {
   const token = cookieStore.get("parent_signup_token")?.value;
   if (!token) return { cookieStore, signup: null as PendingSignupOtp | null };
   try {
-    const verified = await jwtVerify(token, SECRET);
+    const verified = await jwtVerify(token, getJwtSecret());
     const payload = verified.payload as Record<string, unknown>;
     const challengeId = readString(payload, "otpChallengeId");
     const contactNumber = readString(payload, "contactNumber");

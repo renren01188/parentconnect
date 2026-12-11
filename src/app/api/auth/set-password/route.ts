@@ -15,7 +15,6 @@ import {
 import { PARENT_PASSWORD_REQUIREMENTS_MESSAGE, parentPasswordMeetsRequirements } from "@/lib/parentPasswordRequirements";
 import { normalizeParentLoginContactNumber } from "@/lib/parentLoginIdentifier";
 
-const SECRET = getJwtSecret();
 
 function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : "Server error.";
@@ -67,7 +66,7 @@ export async function POST(req: NextRequest) {
 
     let payload: { id?: unknown; [key: string]: unknown };
     try {
-      const verified = await jwtVerify(token, SECRET);
+      const verified = await jwtVerify(token, getJwtSecret());
       payload = verified.payload;
     } catch {
       return temporaryPasswordExpired();

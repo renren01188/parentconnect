@@ -6,7 +6,6 @@ import { parentAccountCanAccess } from "@/lib/parentAccountAccess";
 import { deliveryFromChannels, getAttendanceNotificationSettings } from "@/lib/attendanceNotificationSettings";
 import { supabase } from "@/lib/supabase";
 
-const SECRET = getJwtSecret();
 const noStoreHeaders = { "Cache-Control": "private, no-store" };
 
 function errorMessage(error: unknown) {
@@ -19,7 +18,7 @@ async function getParentId() {
     const token = cookieStore.get("parent_token")?.value;
     if (!token) return null;
 
-    const verified = await jwtVerify(token, SECRET);
+    const verified = await jwtVerify(token, getJwtSecret());
     const parentId = Number(verified.payload.id);
     if (!Number.isSafeInteger(parentId) || parentId <= 0 || verified.payload.role !== "parent") return null;
 

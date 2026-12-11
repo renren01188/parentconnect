@@ -65,3 +65,5 @@ node_modules/
 .cloudflare/
 
 .dev.vars*
+
+secrets.cf.json

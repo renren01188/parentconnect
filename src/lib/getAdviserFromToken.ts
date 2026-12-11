@@ -5,7 +5,6 @@ import { getJwtSecret } from "@/lib/authSecret";
 import { isCurrentDashboardIdleSession } from "@/lib/dashboardIdleSession";
 import { isPasswordSessionRevoked } from "@/lib/passwordSessionRevocationStore";
 
-const SECRET = getJwtSecret();
 
 export interface AdviserPayload {
   id: number;
@@ -25,7 +24,7 @@ export async function getAdviserFromToken(): Promise<AdviserPayload | null> {
     const cookieStore = await cookies();
     const token = cookieStore.get("adviser_token")?.value;
     if (!token) return null;
-    const { payload } = await jwtVerify(token, SECRET);
+    const { payload } = await jwtVerify(token, getJwtSecret());
     const tokenAdviser = payload as unknown as AdviserPayload;
     if (tokenAdviser.role !== "adviser" || !isCurrentDashboardIdleSession(payload)) return null;
 

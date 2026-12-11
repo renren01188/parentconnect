@@ -4,7 +4,6 @@ import { getJwtSecret } from "@/lib/authSecret";
 import { supabase } from "@/lib/supabase";
 import { isCurrentDashboardIdleSession } from "@/lib/dashboardIdleSession";
 
-const SECRET = getJwtSecret();
 
 export interface IctPayload {
   id: number;
@@ -24,7 +23,7 @@ export async function getIctFromToken(): Promise<IctPayload | null> {
     const token = cookieStore.get("ict_token")?.value;
     if (!token) return null;
 
-    const { payload } = await jwtVerify(token, SECRET);
+    const { payload } = await jwtVerify(token, getJwtSecret());
     if (payload.role !== "ict" || !isCurrentDashboardIdleSession(payload)) return null;
 
     const ict = payload as unknown as IctPayload;

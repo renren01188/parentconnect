@@ -14,7 +14,6 @@ import {
   staffEmployeeIdConflictMessage,
 } from "@/lib/staffEmployeeId";
 
-const SECRET = getJwtSecret();
 
 function getFullName(row: {
   first_name: string;
@@ -38,7 +37,7 @@ async function getPrincipalSession() {
   if (!token) return null;
 
   try {
-    const verified = await jwtVerify(token, SECRET);
+    const verified = await jwtVerify(token, getJwtSecret());
     if (verified.payload.role !== "principal" || !isCurrentDashboardIdleSession(verified.payload)) return null;
 
     return {

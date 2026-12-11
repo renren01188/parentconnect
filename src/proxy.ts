@@ -11,7 +11,6 @@ import {
   type PasswordSessionRole,
 } from "@/lib/passwordSessionRevocation";
 
-const SECRET = getJwtSecret();
 
 const dashboardRoutes: Record<DashboardRole, { cookie: string; dashboard: string; login: string; setPassword: string }> = {
   adviser: {
@@ -59,7 +58,7 @@ async function getAuthorizedDashboard(req: NextRequest, excludedRole?: Dashboard
     if (!token) continue;
 
     try {
-      const verified = await jwtVerify(token, SECRET);
+      const verified = await jwtVerify(token, getJwtSecret());
       if (verified.payload.role !== role || !isCurrentDashboardIdleSession(verified.payload)) continue;
 
       if (verified.payload.passwordSet === false) {
@@ -103,7 +102,7 @@ async function expiredDashboardApiSession(req: NextRequest) {
     if (!token) continue;
 
     try {
-      const verified = await jwtVerify(token, SECRET);
+      const verified = await jwtVerify(token, getJwtSecret());
       if (verified.payload.role !== role || !isCurrentDashboardIdleSession(verified.payload)) {
         throw new Error("Invalid dashboard session");
       }
@@ -218,7 +217,7 @@ export async function proxy(req: NextRequest) {
     const token = req.cookies.get("parent_token")?.value;
     if (!token) return parentApiAuthFailure("Not authenticated.", 401);
     try {
-      const verified = await jwtVerify(token, SECRET);
+      const verified = await jwtVerify(token, getJwtSecret());
       if (verified.payload.role !== "parent" || !isCurrentDashboardIdleSession(verified.payload)) {
         return parentApiAuthFailure("Not authenticated.", 401, true);
       }
@@ -242,7 +241,7 @@ export async function proxy(req: NextRequest) {
     }
 
     try {
-      const verified = await jwtVerify(token, SECRET);
+      const verified = await jwtVerify(token, getJwtSecret());
       if (verified.payload.role !== "adviser" || !isCurrentDashboardIdleSession(verified.payload)) throw new Error("Invalid role");
       const adviserId = Number(verified.payload.id);
       if (!(await passwordSessionCanAccess("adviser", adviserId, verified.payload))) throw new Error("Session revoked");
@@ -270,7 +269,7 @@ export async function proxy(req: NextRequest) {
     }
 
     try {
-      const verified = await jwtVerify(token, SECRET);
+      const verified = await jwtVerify(token, getJwtSecret());
       if (verified.payload.role !== "guidance" || !isCurrentDashboardIdleSession(verified.payload)) throw new Error("Invalid role");
       const guidanceId = Number(verified.payload.id);
       if (!(await passwordSessionCanAccess("guidance", guidanceId, verified.payload))) throw new Error("Session revoked");
@@ -297,7 +296,7 @@ export async function proxy(req: NextRequest) {
     }
 
     try {
-      const verified = await jwtVerify(token, SECRET);
+      const verified = await jwtVerify(token, getJwtSecret());
       if (verified.payload.role !== "principal" || !isCurrentDashboardIdleSession(verified.payload)) throw new Error("Invalid role");
       if (principalPasswordSetup && verified.payload.passwordSet !== false) {
         return NextResponse.redirect(new URL(dashboardPath("principal"), req.url));
@@ -349,7 +348,7 @@ export async function proxy(req: NextRequest) {
     }
 
     try {
-      const verified = await jwtVerify(token, SECRET);
+      const verified = await jwtVerify(token, getJwtSecret());
       if (verified.payload.role !== "ict" || !isCurrentDashboardIdleSession(verified.payload)) throw new Error("Invalid role");
       if (ictPasswordSetup) {
         return verified.payload.passwordSet === false
@@ -373,7 +372,7 @@ export async function proxy(req: NextRequest) {
     }
 
     try {
-      const verified = await jwtVerify(token, SECRET);
+      const verified = await jwtVerify(token, getJwtSecret());
       if (verified.payload.role !== "parent" || !isCurrentDashboardIdleSession(verified.payload)) throw new Error("Invalid role");
       if (verified.payload.passwordSet === false) {
         if (verified.payload.temporaryPasswordVerified !== true) {

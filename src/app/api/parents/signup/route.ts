@@ -30,7 +30,6 @@ import {
 import { PARENT_SIGNUP_CONFIRMATION_MESSAGE } from "@/lib/parentSignupConfirmation";
 import { PUBLIC_ROUTE_ALIASES } from "@/lib/routeAliases";
 
-const SECRET = getJwtSecret();
 const ENROLLMENT_ERROR = "We could not verify this enrollment request. Please contact the school office for assistance.";
 const RECORDED_CONTACT_NUMBER_MISMATCH_MESSAGE = "The contact number does not match the number recorded by the Adviser.";
 const CAPTCHA_ERROR = "Security verification is missing, expired, or incorrect. Please complete the CAPTCHA again.";
@@ -405,7 +404,7 @@ export async function POST(req: NextRequest) {
       .setProtectedHeader({ alg: "HS256" })
       .setIssuedAt(Math.floor(temporaryPasswordIssuedAt.getTime() / 1_000))
       .setExpirationTime(pendingExpirySeconds)
-      .sign(SECRET);
+      .sign(getJwtSecret());
 
     const cookieStore = await cookies();
     cookieStore.set("parent_signup_token", token, {

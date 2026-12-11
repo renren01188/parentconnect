@@ -19,7 +19,6 @@ import {
 } from "@/lib/parentTemporaryPassword";
 import { verifyParentOtp } from "@/lib/parentVerificationOtp";
 
-const SECRET = getJwtSecret();
 const INCORRECT_PASSWORD_MESSAGE = "Please check the correct temporary password or check your email address if it is correct.";
 const SIGNUP_RETRY_MESSAGE = "This signup could not be completed. Return to sign up and try again.";
 const MOBILE_NUMBER_IN_USE_MESSAGE = "This mobile number is already linked to a ParentConnect account. Sign in to that account, or return to sign up and use another verified mobile number.";
@@ -312,7 +311,7 @@ export async function POST(req: NextRequest) {
     if (pendingToken) {
       let pendingPayload: Record<string, unknown>;
       try {
-        const verified = await jwtVerify(pendingToken, SECRET);
+        const verified = await jwtVerify(pendingToken, getJwtSecret());
         pendingPayload = verified.payload;
       } catch {
         return temporaryPasswordExpired();
@@ -432,7 +431,7 @@ export async function POST(req: NextRequest) {
 
     let payload: { id?: unknown; passwordSet?: unknown; [key: string]: unknown };
     try {
-      ({ payload } = await jwtVerify(token, SECRET));
+      ({ payload } = await jwtVerify(token, getJwtSecret()));
     } catch {
       return temporaryPasswordExpired();
     }

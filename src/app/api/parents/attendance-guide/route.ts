@@ -4,7 +4,6 @@ import { jwtVerify } from "jose";
 import { getJwtSecret } from "@/lib/authSecret";
 import { supabase } from "@/lib/supabase";
 
-const SECRET = getJwtSecret();
 const COMPLETION_COLUMN = "parent_attendance_guide_completed_at";
 
 function errorMessage(error: unknown) {
@@ -17,7 +16,7 @@ async function getParentId() {
     const token = cookieStore.get("parent_token")?.value;
     if (!token) return null;
 
-    const verified = await jwtVerify(token, SECRET);
+    const verified = await jwtVerify(token, getJwtSecret());
     const parentId = Number(verified.payload.id);
     return parentId && verified.payload.role === "parent" ? parentId : null;
   } catch {

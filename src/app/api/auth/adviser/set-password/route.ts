@@ -7,7 +7,6 @@ import { isPasswordSessionRevoked } from "@/lib/passwordSessionRevocationStore";
 import { dashboardSessionCookieOptions, issueDashboardIdleSession } from "@/lib/dashboardIdleSession";
 import { getJwtSecret } from "@/lib/authSecret";
 
-const SECRET = getJwtSecret();
 
 type ActivatedAdviser = {
   id: number;
@@ -62,7 +61,7 @@ export async function POST(req: NextRequest) {
 
     let payload: Awaited<ReturnType<typeof jwtVerify>>["payload"];
     try {
-      const verified = await jwtVerify(token, SECRET);
+      const verified = await jwtVerify(token, getJwtSecret());
       payload = verified.payload;
     } catch {
       return NextResponse.json(

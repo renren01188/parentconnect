@@ -15,7 +15,6 @@ import {
 } from "@/lib/parentTemporaryPassword";
 import { PARENT_SIGNUP_CONFIRMATION_MESSAGE } from "@/lib/parentSignupConfirmation";
 
-const SECRET = getJwtSecret();
 
 type PendingSignup = {
   pendingParentId: number | null;
@@ -125,7 +124,7 @@ async function readPendingSignup() {
   if (!token) return { cookieStore, signup: null, payload: null, expiresAtMs: null };
 
   try {
-    const verified = await jwtVerify(token, SECRET);
+    const verified = await jwtVerify(token, getJwtSecret());
     const payload = verified.payload as Record<string, unknown>;
     const signup = pendingSignupFromPayload(payload);
     const expirySeconds = temporaryPasswordExpiryEpochSeconds(signup?.temporaryPasswordExpiresAt);
@@ -245,7 +244,7 @@ export async function POST() {
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt(Math.floor(issuedAt.getTime() / 1_000))
     .setExpirationTime(expiresAtSeconds)
-    .sign(SECRET);
+    .sign(getJwtSecret());
 
   pending.cookieStore.set("parent_signup_token", token, {
     httpOnly: true,

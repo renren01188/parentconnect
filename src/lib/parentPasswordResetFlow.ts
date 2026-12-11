@@ -1,7 +1,6 @@
 import { SignJWT, jwtVerify } from "jose";
 import { getJwtSecret } from "@/lib/authSecret";
 
-const SECRET = getJwtSecret();
 export const PARENT_RESET_FLOW_COOKIE = "parent_password_reset_token";
 export const PARENT_RESET_VERIFIED_COOKIE = "parent_password_reset_verified";
 export const PARENT_RESET_FLOW_TTL_SECONDS = 30 * 60;
@@ -49,7 +48,7 @@ export async function writeParentResetFlow(cookieStore: { set: (name: string, va
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime(Math.floor(Date.now() / 1_000) + PARENT_RESET_FLOW_TTL_SECONDS)
-    .sign(SECRET);
+    .sign(getJwtSecret());
   cookieStore.set(PARENT_RESET_FLOW_COOKIE, token, options(PARENT_RESET_FLOW_TTL_SECONDS));
 }
 
@@ -57,7 +56,7 @@ export async function readParentResetFlow(cookieStore: { get: (name: string) => 
   const token = cookieStore.get(PARENT_RESET_FLOW_COOKIE)?.value;
   if (!token) return null;
   try {
-    const verified = await jwtVerify(token, SECRET);
+    const verified = await jwtVerify(token, getJwtSecret());
     return validFlow(verified.payload);
   } catch {
     return null;
@@ -69,7 +68,7 @@ export async function writeVerifiedParentReset(cookieStore: { set: (name: string
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime(Math.floor(Date.now() / 1_000) + PARENT_RESET_VERIFIED_TTL_SECONDS)
-    .sign(SECRET);
+    .sign(getJwtSecret());
   cookieStore.set(PARENT_RESET_VERIFIED_COOKIE, token, options(PARENT_RESET_VERIFIED_TTL_SECONDS));
 }
 
@@ -77,7 +76,7 @@ export async function readVerifiedParentReset(cookieStore: { get: (name: string)
   const token = cookieStore.get(PARENT_RESET_VERIFIED_COOKIE)?.value;
   if (!token) return null;
   try {
-    const verified = await jwtVerify(token, SECRET);
+    const verified = await jwtVerify(token, getJwtSecret());
     const parentId = Number(verified.payload.parentId);
     const challengeId = typeof verified.payload.challengeId === "string" ? verified.payload.challengeId : "";
     if (
