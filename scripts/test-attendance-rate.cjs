@@ -6,7 +6,7 @@ const {
   calculateAttendanceRate,
   isAttendedAttendanceStatus,
   isAttendanceRateEligibleStatus,
-} = require("../src/lib/attendanceRate.cjs");
+} = require("../src/lib/attendanceRate.js");
 
 const root = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");

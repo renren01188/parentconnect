@@ -29,7 +29,7 @@ import {
 import {
   isAttendanceRateEligibleStatus,
   isAttendedAttendanceStatus,
-} from "@/lib/attendanceRate.cjs";
+} from "@/lib/attendanceRate";
 import { isScheduledAttendanceDate } from "@/lib/schoolCalendar";
 import { hasReachedSessionEnd, markAutomaticAbsences } from "@/lib/automaticAttendanceAbsence";
 import { normalizeStudentRemark } from "@/lib/studentRemarks";

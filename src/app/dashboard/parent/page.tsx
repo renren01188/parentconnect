@@ -12,7 +12,7 @@ import ParentDashboardGuide from "./components/ParentDashboardGuide";
 import { useSessionInvalidation } from "@/hooks/useSessionInvalidation";
 import { useDebouncedRealtimeRefresh } from "@/hooks/useDebouncedRealtimeRefresh";
 import { useParentSession } from "./ParentSessionGate";
-import { attendedDayCount, calculateAttendanceRate } from "@/lib/attendanceRate.cjs";
+import { attendedDayCount, calculateAttendanceRate } from "@/lib/attendanceRate";
 import { dashboardPath } from "@/lib/routeAliases";
 import { manilaClockMinutes, shouldShowParentNotYetIn } from "@/lib/parentNotYetIn";
 

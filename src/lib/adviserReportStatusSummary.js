@@ -47,7 +47,7 @@ function summarizeAdviserReportStatuses(reports) {
   return summary;
 }
 
-module.exports = {
+export {
   effectiveAdviserReportStatus,
   adviserReportStatusCategory,
   adviserReportStatusLabel,

@@ -27,7 +27,7 @@ import {
 import { useSessionInvalidation } from "@/hooks/useSessionInvalidation";
 import { useDebouncedRealtimeRefresh } from "@/hooks/useDebouncedRealtimeRefresh";
 import { useVisibleRefresh } from "@/hooks/useVisibleRefresh";
-import { attendedDayCount, calculateAttendanceRate } from "@/lib/attendanceRate.cjs";
+import { attendedDayCount, calculateAttendanceRate } from "@/lib/attendanceRate";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types

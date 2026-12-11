@@ -83,7 +83,7 @@ function countParentReportTabs(conversations, { category = "All" } = {}) {
   };
 }
 
-module.exports = {
+export {
   countParentReportTabs,
   filterParentReportConversations,
   latestStaffRoleTab,

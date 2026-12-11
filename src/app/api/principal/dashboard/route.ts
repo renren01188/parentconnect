@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
 import { getPrincipalFromToken } from "@/lib/getPrincipalFromToken";
-import { isAttendedAttendanceStatus } from "@/lib/attendanceRate.cjs";
+import { isAttendedAttendanceStatus } from "@/lib/attendanceRate";
 
 const MANILA_TIME_ZONE = "Asia/Manila";
 const PAGE_SIZE = 1000;

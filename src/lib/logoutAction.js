@@ -27,4 +27,4 @@ async function performLogout({
   router?.refresh();
 }
 
-module.exports = { performLogout };
+export { performLogout };

@@ -39,7 +39,7 @@ function calculateAttendanceRate({ present = 0, late = 0, absent = 0 } = {}) {
   return totalRateDays > 0 ? Math.round((attended / totalRateDays) * 1000) / 10 : 0;
 }
 
-module.exports = {
+export {
   attendedDayCount,
   calculateAttendanceRate,
   isAttendedAttendanceStatus,
