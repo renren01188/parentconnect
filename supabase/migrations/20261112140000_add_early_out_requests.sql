@@ -79,9 +79,12 @@ BEGIN
     RAISE EXCEPTION 'A rejection reason is required';
   END IF;
 
-  SELECT * INTO v_request
-  FROM public.early_out_requests
-  WHERE id = p_request_id
+  -- `student_db_id`, `student_id`, and `attendance_date` are RETURNS TABLE
+  -- output variables. Always qualify table columns in this routine so those
+  -- output variables cannot make an approved decision fail as ambiguous.
+  SELECT request_row.* INTO v_request
+  FROM public.early_out_requests AS request_row
+  WHERE request_row.id = p_request_id
   FOR UPDATE;
 
   IF NOT FOUND THEN
@@ -91,19 +94,19 @@ BEGIN
     RAISE EXCEPTION 'This Early Out request has already been reviewed';
   END IF;
 
-  UPDATE public.early_out_requests
+  UPDATE public.early_out_requests AS request_row
   SET status = p_status,
       rejection_reason = CASE WHEN p_status = 'Rejected' THEN btrim(p_rejection_reason) ELSE NULL END,
       reviewed_by_guidance_id = p_guidance_id,
       reviewed_at = timezone('utc', now()),
       updated_at = timezone('utc', now())
-  WHERE id = p_request_id;
+  WHERE request_row.id = p_request_id;
 
   IF p_status = 'Approved' THEN
-    SELECT * INTO v_student
-    FROM public.students
-    WHERE id = v_request.student_db_id
-      AND student_id = v_request.student_id
+    SELECT student.* INTO v_student
+    FROM public.students AS student
+    WHERE student.id = v_request.student_db_id
+      AND student.student_id = v_request.student_id
     FOR UPDATE;
     IF NOT FOUND THEN
       RAISE EXCEPTION 'The request student is no longer available';
@@ -114,13 +117,13 @@ BEGIN
     v_request_time := (v_request.created_at AT TIME ZONE 'Asia/Manila')::time;
     v_note := format('Approved Early Out request #%s: %s', v_request.id, v_request.reason);
 
-    SELECT * INTO v_time_in
-    FROM public.attendance_logs
-    WHERE student_db_id = v_request.student_db_id
-      AND attendance_date = v_request.attendance_date
-      AND session_type = v_request.session_type
-      AND type = 'Time In'
-    ORDER BY id DESC
+    SELECT time_in.* INTO v_time_in
+    FROM public.attendance_logs AS time_in
+    WHERE time_in.student_db_id = v_request.student_db_id
+      AND time_in.attendance_date = v_request.attendance_date
+      AND time_in.session_type = v_request.session_type
+      AND time_in.type = 'Time In'
+    ORDER BY time_in.id DESC
     LIMIT 1
     FOR UPDATE;
 
@@ -136,20 +139,20 @@ BEGIN
         v_request_time, 'Time In', v_request.session_type, 'On Time', 'Manual', v_note
       );
     ELSIF v_time_in.status NOT IN ('Present', 'On Time', 'Late') THEN
-      UPDATE public.attendance_logs
+      UPDATE public.attendance_logs AS time_in
       SET status = 'On Time',
           via = 'Manual',
           remark = concat_ws(' | ', NULLIF(v_time_in.remark, ''), v_note)
-      WHERE id = v_time_in.id;
+      WHERE time_in.id = v_time_in.id;
     END IF;
 
-    SELECT * INTO v_time_out
-    FROM public.attendance_logs
-    WHERE student_db_id = v_request.student_db_id
-      AND attendance_date = v_request.attendance_date
-      AND session_type = v_request.session_type
-      AND type = 'Time Out'
-    ORDER BY id DESC
+    SELECT time_out.* INTO v_time_out
+    FROM public.attendance_logs AS time_out
+    WHERE time_out.student_db_id = v_request.student_db_id
+      AND time_out.attendance_date = v_request.attendance_date
+      AND time_out.session_type = v_request.session_type
+      AND time_out.type = 'Time Out'
+    ORDER BY time_out.id DESC
     LIMIT 1
     FOR UPDATE;
 
@@ -165,12 +168,12 @@ BEGIN
         v_request_time, 'Time Out', v_request.session_type, 'Present', 'Manual', v_note
       );
     ELSIF v_time_out.status = 'Absent' AND v_time_out.via = 'Auto' THEN
-      UPDATE public.attendance_logs
+      UPDATE public.attendance_logs AS time_out
       SET time_logged = v_request_time,
           status = 'Present',
           via = 'Manual',
           remark = concat_ws(' | ', NULLIF(v_time_out.remark, ''), v_note)
-      WHERE id = v_time_out.id;
+      WHERE time_out.id = v_time_out.id;
     END IF;
   END IF;
 
@@ -195,9 +198,9 @@ BEGIN
   ON CONFLICT (early_out_request_id, recipient_role, recipient_id) DO NOTHING;
 
   SELECT count(*)::integer INTO v_parent_count
-  FROM public.early_out_notifications
-  WHERE early_out_request_id = v_request.id
-    AND recipient_role = 'Parent';
+  FROM public.early_out_notifications AS notification
+  WHERE notification.early_out_request_id = v_request.id
+    AND notification.recipient_role = 'Parent';
 
   RETURN QUERY
   SELECT v_request.id, p_status, v_request.student_db_id, v_request.student_id,

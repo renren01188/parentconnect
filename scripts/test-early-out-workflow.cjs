@@ -8,6 +8,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
 const migration = read("supabase/migrations/20261112140000_add_early_out_requests.sql");
 const dismissalMigration = read("supabase/migrations/20261112160000_add_parent_early_out_decision_dismissals.sql");
+const ambiguityFixMigration = read("supabase/migrations/20261204100000_fix_early_out_decision_column_ambiguity.sql");
 const adviserRoute = read("src/app/api/adviser/early-out-requests/route.ts");
 const guidanceRoute = read("src/app/api/guidance/early-out-requests/route.ts");
 const decisionRoute = read("src/app/api/guidance/early-out-requests/[id]/route.ts");
@@ -32,6 +33,12 @@ assert.match(migration, /v_request\.attendance_date/, "Attendance writes must us
 assert.match(migration, /v_time_in\.status NOT IN \('Present', 'On Time', 'Late'\)/, "Existing Present/Late arrival records must be preserved.");
 assert.match(migration, /v_time_out\.status = 'Absent' AND v_time_out\.via = 'Auto'/, "An automatic absence must be replaced after approval.");
 assert.match(migration, /REVOKE ALL ON FUNCTION public\.decide_early_out_request[\s\S]*?FROM PUBLIC/, "Only the service role may execute the security-definer decision function.");
+assert.match(migration, /student\.student_id = v_request\.student_id/, "The original Early Out function must qualify columns that conflict with its result fields.");
+assert.match(migration, /time_in\.student_db_id = v_request\.student_db_id[\s\S]*?time_in\.attendance_date = v_request\.attendance_date/, "Early Out attendance reads must qualify result-field column names.");
+assert.match(ambiguityFixMigration, /CREATE OR REPLACE FUNCTION public\.decide_early_out_request/, "Deployed projects need a forward migration that replaces the ambiguous Early Out decision function.");
+assert.match(ambiguityFixMigration, /student\.student_id = v_request\.student_id/, "The replacement function must qualify student_id.");
+assert.match(ambiguityFixMigration, /time_out\.student_db_id = v_request\.student_db_id[\s\S]*?time_out\.attendance_date = v_request\.attendance_date/, "The replacement function must qualify attendance columns that conflict with result fields.");
+assert.match(ambiguityFixMigration, /GRANT EXECUTE ON FUNCTION public\.decide_early_out_request\(bigint, bigint, text, text\) TO service_role/, "The replacement function must retain the server-only execution grant.");
 assert.match(migration, /created_at timestamptz NOT NULL DEFAULT/, "The database must save the server submission timestamp.");
 assert.match(migration, /reviewed_at timestamptz/, "The database must save the server decision timestamp.");
 assert.match(dismissalMigration, /parent_early_out_decision_dismissals/, "Parent dismissal must be durable, not browser-local.");

@@ -813,6 +813,10 @@ assignment is persisted only by the existing confirmed save or transfer action.
   transaction. Its `reviewed_at` server timestamp is returned to the client as
   Approved At or Rejected At; a retry cannot make a second decision or
   notification.
+- **Complete in source:** `20261204100000_fix_early_out_decision_column_ambiguity.sql`
+  replaces the decision RPC on already-migrated projects. It qualifies source
+  columns whose names overlap its `RETURNS TABLE` fields, so an approval no
+  longer fails with an ambiguous `student_id` reference.
 - **Attendance/result boundary:** an approved request preserves an existing
   valid On Time/Late Time In and actual Time Out. It otherwise repairs an
   automatic absence or writes a Manual On Time/Present completion pair for the
@@ -830,14 +834,18 @@ assignment is persisted only by the existing confirmed save or transfer action.
   marking or removing the existing notification.
 - **Affected files:** `supabase/migrations/20261112140000_add_early_out_requests.sql`,
   `supabase/migrations/20261112160000_add_parent_early_out_decision_dismissals.sql`,
+  `supabase/migrations/20261204100000_fix_early_out_decision_column_ambiguity.sql`,
   Early Out adviser/guidance API routes, `earlyOutNotificationCopy`, Adviser
   Attendance/Notifications, Guidance Attendance Summary, Parent Dashboard and
   notification routes, and `scripts/test-early-out-workflow.cjs`.
 - **Verified:** `npm.cmd run test:early-out-workflow`,
   `npm.cmd run test:guidance-attendance-summary`, `npx.cmd tsc --noEmit`, and
-  `npm.cmd run build` passed on 2026-11-12. Apply both Early Out migrations to
+  `npm.cmd run build` passed on 2026-11-12. Apply all Early Out migrations to
   the hosted Supabase project before role/browser verification; no live
   student, attendance, or notification data was changed during implementation.
+  The focused Early Out and Guidance checks plus `npx.cmd tsc --noEmit` passed
+  again on 2026-12-04; the new forward migration still needs to be applied to
+  the hosted project.
 
 ### Parent Guidance ticket eligibility
 

@@ -93,7 +93,9 @@ locked Pending request through `decide_early_out_request`. An approval creates
 or updates the canonical original-date attendance logs (while retaining a valid
 Time In/Late record) and a completion Time Out, so history, Parent attendance,
 Principal/Guidance totals, SF2 exports, and automatic-absence processing share
-one result. `early_out_notifications` stores exactly one Parent/Adviser
+one result. The decision routine qualifies all source-table columns that share
+names with its `RETURNS TABLE` fields, preventing approval-time SQL ambiguity.
+`early_out_notifications` stores exactly one Parent/Adviser
 recipient row for a decision; the role-specific notification routes use those
 rows for both feed visibility and durable read state. `created_at` and
 `reviewed_at` are server timestamps shown in Asia/Manila as Submitted At and
