@@ -26,7 +26,7 @@ import { useReportMessagesRealtime } from "@/hooks/useReportMessagesRealtime";
 import { useReportTyping } from "@/hooks/useReportTyping";
 import { useStaffConversationTyping } from "@/hooks/useStaffConversationTyping";
 import { sortByLatestActivity } from "@/lib/latestActivityOrder";
-import { isPrincipalReportUnread, markPrincipalReportRead } from "@/lib/principalReportReadState.cjs";
+import { isPrincipalReportUnread, markPrincipalReportRead } from "@/lib/principalReportReadState";
 import PrincipalReportsGuide from "../components/PrincipalReportsGuide";
 import { formatStudentGradeSection } from "@/lib/studentGradeSection";
 import { schoolGradeLevelOptions } from "@/lib/schoolGradeLevels";
@@ -36,7 +36,7 @@ import {
   isReportsPanelVisible,
   principalReportStatusLabel,
   reportGroupKey,
-} from "./layoutState.cjs";
+} from "./layoutState";
 
 type MainTab = "Escalated" | "Monitoring" | "Messages";
 type FilterTab = "All" | "Pending" | "Ongoing" | "Escalated" | "Resolved";

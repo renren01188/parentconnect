@@ -13,7 +13,7 @@ const presenceRoute = read("src/app/api/reports/parent-adviser/[id]/realtime/rou
 const parentAdviserRoute = read("src/app/api/reports/parent-adviser/route.ts");
 const principalNotifications = read("src/app/api/principal/notifications/route.ts");
 const principalMapper = read("src/app/api/reports/parent-adviser/_lib.ts");
-const principalReadState = read("src/lib/principalReportReadState.cjs");
+const principalReadState = read("src/lib/principalReportReadState.js");
 const principalNotificationContext = read("src/app/dashboard/principal/context/NotificationContext.tsx");
 
 // The parent sees one required visibility checkbox—there are no Yes/No history

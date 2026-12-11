@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
 import { getPrincipalFromToken } from "@/lib/getPrincipalFromToken";
-import { principalReportReadKey } from "@/lib/principalReportReadState.cjs";
+import { principalReportReadKey } from "@/lib/principalReportReadState";
 import { isPrincipalVisibleReport } from "@/app/api/reports/parent-adviser/_lib";
 
 export async function GET() {

@@ -2,7 +2,7 @@ import { after, NextRequest, NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
 import { logAudit } from "@/lib/audit";
 import { publishReportRealtimeInvalidation } from "@/lib/realtimeInvalidation";
-import { principalReportReadKey } from "@/lib/principalReportReadState.cjs";
+import { principalReportReadKey } from "@/lib/principalReportReadState";
 import {
   getAdviserSession,
   getGuidanceSession,

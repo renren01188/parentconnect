@@ -25,7 +25,7 @@ function loadPrincipalReportMapper() {
     if (request === "@/lib/adviserReportStatusSummary") return { effectiveAdviserReportStatus: () => "new" };
     if (request === "@/lib/getAdviserFromToken") return { getAdviserFromToken: async () => null };
     if (request === "@/lib/parentAccountAccess") return { parentAccountCanAccess: () => false };
-    if (request === "@/lib/principalReportReadState.cjs") {
+    if (request === "@/lib/principalReportReadState") {
       return {
         hasUnreadForPrincipal: ({ messages }) => messages.some((message) => message.sender_role === "parent"),
       };

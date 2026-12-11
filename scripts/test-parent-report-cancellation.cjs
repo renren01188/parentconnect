@@ -17,7 +17,7 @@ const adviserLabels = read("src/lib/adviserReportStatusSummary.js");
 const guidancePage = read("src/app/dashboard/guidance/reports/page.tsx");
 const guidanceExport = read("src/lib/guidanceReportExport.ts");
 const principalPage = read("src/app/dashboard/principal/reports/page.tsx");
-const principalLabels = read("src/app/dashboard/principal/reports/layoutState.cjs");
+const principalLabels = read("src/app/dashboard/principal/reports/layoutState.js");
 
 // Cancelled reports remain visible to their linked Parent. The query stays
 // scoped by the authenticated Parent and their linked students.

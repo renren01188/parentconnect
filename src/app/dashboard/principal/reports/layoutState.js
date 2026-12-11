@@ -64,7 +64,7 @@ function principalReportStatusLabel(report) {
   return "Submitted report to Adviser";
 }
 
-module.exports = {
+export {
   detailPanelLayout,
   findSelectedParentGroup,
   isReportsPanelVisible,

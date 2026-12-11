@@ -5,7 +5,7 @@ const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
 const read = (relative) => fs.readFileSync(path.join(root, relative), "utf8");
-const { principalReportStatusLabel } = require(path.join(root, "src", "app", "dashboard", "principal", "reports", "layoutState.cjs"));
+const { principalReportStatusLabel } = require(path.join(root, "src", "app", "dashboard", "principal", "reports", "layoutState.js"));
 
 // The visible status comes from the resolver captured by the write path, not
 // from a generic Resolved label or from a prior escalation label.

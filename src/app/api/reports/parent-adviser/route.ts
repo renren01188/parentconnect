@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
-import { principalReportReadKey } from "@/lib/principalReportReadState.cjs";
+import { principalReportReadKey } from "@/lib/principalReportReadState";
 import { sendParentReportAdviserEmail } from "@/lib/mailer";
 import { logAudit } from "@/lib/audit";
 import { publishReportRealtimeInvalidation } from "@/lib/realtimeInvalidation";

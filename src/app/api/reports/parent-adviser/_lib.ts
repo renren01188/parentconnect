@@ -4,7 +4,7 @@ import { supabase } from "@/lib/supabase";
 import { effectiveAdviserReportStatus } from "@/lib/adviserReportStatusSummary";
 import { getAdviserFromToken } from "@/lib/getAdviserFromToken";
 import { parentAccountCanAccess } from "@/lib/parentAccountAccess";
-import { hasUnreadForPrincipal as hasUnreadPrincipalReport } from "@/lib/principalReportReadState.cjs";
+import { hasUnreadForPrincipal as hasUnreadPrincipalReport } from "@/lib/principalReportReadState";
 import { isPasswordSessionRevoked } from "@/lib/passwordSessionRevocationStore";
 import { isCurrentDashboardIdleSession } from "@/lib/dashboardIdleSession";
 

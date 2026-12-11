@@ -44,7 +44,7 @@ function invalidatePrincipalReportRead(readKeys, reportId) {
   return new Set([...readKeys].filter((readKey) => readKey !== key));
 }
 
-module.exports = {
+export {
   countUnreadPrincipalReports,
   hasUnreadForPrincipal,
   invalidatePrincipalReportRead,

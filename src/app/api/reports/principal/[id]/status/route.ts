@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
 import { getPrincipalSession, isPrincipalVisibleReport, listGuidanceTickets, listMessages, toPrincipalReport, withCurrentStudentNames } from "../../../parent-adviser/_lib";
 import { logAudit } from "@/lib/audit";
-import { principalReportReadKey } from "@/lib/principalReportReadState.cjs";
+import { principalReportReadKey } from "@/lib/principalReportReadState";
 import { publishReportRealtimeInvalidation } from "@/lib/realtimeInvalidation";
 
 function errorMessage(error: unknown) {
